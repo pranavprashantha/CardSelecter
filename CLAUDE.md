@@ -95,6 +95,12 @@ Main flow = **Design B (store shortcuts)**.
 
 Put Preferences and My cards behind small buttons at the top right of Home (or a simple bottom tab bar). Keep it light.
 
+### Added after the presentation ("real app" gaps)
+- **Near you card (Home):** the app finds the store you're standing at (`GET /api/nearby`) and shows the answer right away ("Use Card A · 3% cash back on dining"). For the demo, the location is picked on Preferences under "Demo: where you are". If the store isn't a shortcut yet, there's a "+ Add to shortcuts" link.
+- **Editable shortcuts:** "Edit" on Home → remove (red −), move up (↑), "+ Add a store" (opens search in add mode). Kept in a JS variable, so a refresh resets them.
+- **Pay with this card:** "Pay with Card X" button on the suggested-card and comparison screens opens a pay sheet (card art with last 4 digits → "Hold near reader" → "Paid"). Pretend only. On the comparison screen, tapping any card pays with that card.
+- **Search instead of a dropdown:** "Choose a store" is a search box (`GET /api/stores?q=`), shows Recent stores when empty, and offers "Use "<name>" anyway" for unknown stores → flat-rate card (rule 3).
+
 ## Preset data (`data.json`) — must match our user study
 Cards:
 - **Card A** — 3% cash back on qualifying dining, 1% on everything else.
@@ -106,13 +112,17 @@ Stores:
 - **Campus Café** — category: dining, status: **confirmed**.
 - **Corner Market Café** (inside a grocery store) — category: unknown, status: **unverified**.
 - **Online shop** — category: other, status: confirmed.
+- Extra stores only for search and "Near you" (not part of the study): Blue Bean Coffee, Noodle House (dining), Food Truck Park (unverified), Fresh Mart Grocery, Quick Fuel, Campus Bookstore (other). Stores with a place have `lat`/`lng`; cards have made-up `last4` digits.
 
 ## Backend (`server.js`)
 Serve `public/` as static files, plus:
 - `GET /api/cards` → all cards.
-- `GET /api/stores` → all stores.
+- `GET /api/stores` → all stores. `?q=cafe` → only stores whose name or category matches (ignores case and accents).
+- `GET /api/nearby?lat=..&lng=..` → `{ store }`, the store within 100 m (or `null`).
+- `GET /api/locations` → the pretend demo locations.
 - `POST /api/recommend` with `{ storeId, preference }` where preference is `"cashback"` or `"points"`.
   Returns `{ store, status, suggested, reason, note, allCards }`.
+  For a store not in our list, send `{ storeName, preference }` instead → treated as unverified (rule 3).
 
 Recommendation rules (plain if/else):
 1. If preference is `"points"` → suggest **Card C**. Reason: "Earns travel points, which matches your goal." Note: "Points value in dollars isn't shown."

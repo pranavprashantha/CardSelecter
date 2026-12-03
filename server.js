@@ -99,6 +99,7 @@ function cardAtStore(card, store) {
   return {
     id: card.id,
     name: card.name,
+    last4: card.last4,
     type: card.type,
     color: card.color,
     rate: rate,
@@ -116,13 +117,81 @@ app.get("/api/cards", function (req, res) {
   res.json(data.cards);
 });
 
-// All stores.
+// Make text easy to compare: lowercase and without accents ("Café" -> "cafe").
+function simplify(text) {
+  return text.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+// All stores, or only the ones that match a search.
+// Example: GET /api/stores?q=cafe
 app.get("/api/stores", function (req, res) {
-  res.json(data.stores);
+  let search = "";
+  if (req.query.q) {
+    search = simplify(req.query.q.trim());
+  }
+
+  if (search === "") {
+    res.json(data.stores);
+    return;
+  }
+
+  // Keep stores whose name or category has the search text in it.
+  const matches = [];
+  for (let i = 0; i < data.stores.length; i++) {
+    const store = data.stores[i];
+    const name = simplify(store.name);
+    const category = simplify(store.categoryLabel);
+    if (name.includes(search) || category.includes(search)) {
+      matches.push(store);
+    }
+  }
+  res.json(matches);
+});
+
+// Rough distance in meters between two points.
+// Good enough for "is the user standing at this store?".
+function distanceInMeters(lat1, lng1, lat2, lng2) {
+  const metersPerDegree = 111000;
+  const dLat = (lat2 - lat1) * metersPerDegree;
+  const dLng = (lng2 - lng1) * metersPerDegree * Math.cos((lat1 * Math.PI) / 180);
+  return Math.sqrt(dLat * dLat + dLng * dLng);
+}
+
+// The store the user is standing at, if any.
+// Example: GET /api/nearby?lat=30.6152&lng=-96.3405
+// A real app would send the phone's GPS location here.
+app.get("/api/nearby", function (req, res) {
+  const lat = parseFloat(req.query.lat);
+  const lng = parseFloat(req.query.lng);
+  const maxDistance = 100; // meters
+
+  let closest = null;
+  let closestDistance = maxDistance;
+
+  for (let i = 0; i < data.stores.length; i++) {
+    const store = data.stores[i];
+    // Online stores have no location.
+    if (store.lat === undefined) {
+      continue;
+    }
+    const d = distanceInMeters(lat, lng, store.lat, store.lng);
+    if (d <= closestDistance) {
+      closest = store;
+      closestDistance = d;
+    }
+  }
+
+  res.json({ store: closest });
+});
+
+// Pretend locations for the demo (picked on the Preferences screen).
+app.get("/api/locations", function (req, res) {
+  res.json(data.demoLocations);
 });
 
 // Suggest a card for a store.
 // Body: { storeId, preference } where preference is "cashback" or "points".
+// For a store we don't know, send { storeName } instead of storeId.
 app.post("/api/recommend", function (req, res) {
   const storeId = req.body.storeId;
   let preference = req.body.preference;
@@ -130,10 +199,24 @@ app.post("/api/recommend", function (req, res) {
     preference = "cashback";
   }
 
-  const store = findStore(storeId);
+  let store = findStore(storeId);
+  let unknownStore = false;
+
   if (store === null) {
-    res.status(404).json({ error: "Store not found" });
-    return;
+    if (!req.body.storeName) {
+      res.status(404).json({ error: "Store not found" });
+      return;
+    }
+    // A store that isn't in our list: we can't check its category.
+    unknownStore = true;
+    store = {
+      id: null,
+      name: req.body.storeName,
+      icon: "bag",
+      category: "unknown",
+      categoryLabel: "Unknown",
+      status: "unverified"
+    };
   }
 
   // The recommendation rules (same order as in CLAUDE.md).
@@ -156,6 +239,9 @@ app.post("/api/recommend", function (req, res) {
     suggestedId = "B";
     reason = "A flat rate without a category bonus.";
     note = "Suggested while category is unverified";
+    if (unknownStore) {
+      note = "This store isn't in our list, so we picked a flat rate";
+    }
   } else {
     // Rule 4: not dining, so 1.5% beats Card A's 1%.
     suggestedId = "B";

@@ -3,6 +3,7 @@
     {
       "id": "A",
       "name": "Card A",
+      "last4": "4821",
       "type": "cashback",
       "diningRate": 3,
       "otherRate": 1,
@@ -16,6 +17,7 @@
     {
       "id": "B",
       "name": "Card B",
+      "last4": "7310",
       "type": "cashback",
       "diningRate": 1.5,
       "otherRate": 1.5,
@@ -28,6 +30,7 @@
     {
       "id": "C",
       "name": "Card C",
+      "last4": "2264",
       "type": "points",
       "diningRate": 2,
       "otherRate": 2,
@@ -46,7 +49,9 @@
       "icon": "cup",
       "category": "dining",
       "categoryLabel": "Dining",
-      "status": "confirmed"
+      "status": "confirmed",
+      "lat": 30.6152,
+      "lng": -96.3405
     },
     {
       "id": "corner-market-cafe",
@@ -55,7 +60,9 @@
       "category": "unknown",
       "categoryLabel": "Unknown",
       "status": "unverified",
-      "detail": "Inside a grocery store"
+      "detail": "Inside a grocery store",
+      "lat": 30.6230,
+      "lng": -96.3300
     },
     {
       "id": "online-shop",
@@ -64,6 +71,73 @@
       "category": "other",
       "categoryLabel": "Online shopping",
       "status": "confirmed"
+    },
+    {
+      "id": "blue-bean-coffee",
+      "name": "Blue Bean Coffee",
+      "icon": "cup",
+      "category": "dining",
+      "categoryLabel": "Dining",
+      "status": "confirmed",
+      "lat": 30.6188,
+      "lng": -96.3365
+    },
+    {
+      "id": "noodle-house",
+      "name": "Noodle House",
+      "icon": "cup",
+      "category": "dining",
+      "categoryLabel": "Dining",
+      "status": "confirmed",
+      "lat": 30.6105,
+      "lng": -96.3440
+    },
+    {
+      "id": "food-truck-park",
+      "name": "Food Truck Park",
+      "icon": "cup",
+      "category": "unknown",
+      "categoryLabel": "Unknown",
+      "status": "unverified",
+      "detail": "Many vendors, each charges differently",
+      "lat": 30.6210,
+      "lng": -96.3480
+    },
+    {
+      "id": "fresh-mart",
+      "name": "Fresh Mart Grocery",
+      "icon": "cart",
+      "category": "other",
+      "categoryLabel": "Groceries",
+      "status": "confirmed",
+      "lat": 30.6280,
+      "lng": -96.3250
+    },
+    {
+      "id": "quick-fuel",
+      "name": "Quick Fuel",
+      "icon": "fuel",
+      "category": "other",
+      "categoryLabel": "Gas",
+      "status": "confirmed",
+      "lat": 30.6050,
+      "lng": -96.3500
+    },
+    {
+      "id": "campus-bookstore",
+      "name": "Campus Bookstore",
+      "icon": "bag",
+      "category": "other",
+      "categoryLabel": "Shopping",
+      "status": "confirmed",
+      "lat": 30.6160,
+      "lng": -96.3420
     }
+  ],
+  "demoLocations": [
+    { "label": "At Campus Café", "lat": 30.6152, "lng": -96.3405 },
+    { "label": "At Corner Market Café", "lat": 30.6230, "lng": -96.3300 },
+    { "label": "At Blue Bean Coffee (not a shortcut)", "lat": 30.6188, "lng": -96.3365 },
+    { "label": "At home (no store nearby)", "lat": 30.5900, "lng": -96.3000 }
   ]
 }

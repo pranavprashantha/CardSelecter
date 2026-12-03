@@ -43,8 +43,17 @@
         <p class="subtitle">Sample cards</p>
         <button type="button" class="goal-chip" id="goal-chip">Goal: Cash back</button>
 
+        <!-- "Near you" card: shows the answer before you tap anything (filled by app.js) -->
+        <div id="nearby" class="hidden"></div>
+
+        <div class="list-header">
+          <span class="section-label">Shortcuts</span>
+          <button class="text-button" id="edit-button">Edit</button>
+        </div>
+
         <!-- Store rows are added here by app.js -->
         <div id="store-list"></div>
+        <button class="add-row hidden" id="add-shortcut">+ Add a store</button>
 
         <div class="spacer"></div>
         <a href="#" class="link bottom-link" id="open-lookup">Look up another store</a>
@@ -69,6 +78,7 @@
             <span class="big-number" id="suggest-rate">0%</span>
             <span class="big-unit" id="suggest-unit">cash back</span>
           </div>
+          <div class="big-card-last4" id="suggest-last4"></div>
         </div>
 
         <p class="reason" id="suggest-reason"></p>
@@ -83,6 +93,7 @@
 
         <div class="spacer"></div>
         <a href="#" class="link bottom-link" id="see-other-cards">See other cards</a>
+        <button class="big-button pay-button" id="suggest-pay">Pay with Card</button>
       </section>
 
       <!-- ===== Screen 3: Choose a store ===== -->
@@ -91,18 +102,20 @@
           <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
 
-        <h1 class="title small-title">Choose a store</h1>
+        <h1 class="title small-title" id="lookup-title">Choose a store</h1>
         <p class="subtitle">Sample cards</p>
 
-        <label class="select-box">
+        <!-- Search box (replaces the dropdown so it works with many stores) -->
+        <label class="select-box search-box">
           <span class="select-label">Store</span>
-          <select id="store-select"></select>
-          <svg class="select-arrow" viewBox="0 0 24 24" width="24" height="24"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <input type="search" id="store-search" placeholder="Search stores" autocomplete="off">
+          <svg class="select-arrow" viewBox="0 0 24 24" width="24" height="24"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15.5 15.5L20 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         </label>
         <p class="helper">We check the category for you.</p>
 
-        <div class="spacer"></div>
-        <button class="big-button" id="compare-button">Compare cards</button>
+        <p class="section-label results-label" id="results-label">Recent</p>
+        <!-- Search results are added here by app.js -->
+        <div id="search-results"></div>
       </section>
 
       <!-- ===== Screen 4: Card comparison ===== -->
@@ -119,6 +132,7 @@
           <span class="chip" id="compare-chip"></span>
         </div>
 
+        <p class="tap-hint">Tap a card to pay with it.</p>
         <!-- Card rows are added here by app.js -->
         <div id="compare-list"></div>
 
@@ -129,6 +143,14 @@
 
         <a href="#" class="link underline" id="why-link">Why this card?</a>
         <div class="why-text hidden" id="why-text"></div>
+
+        <a href="#" class="link small-link hidden" id="compare-add">+ Add to shortcuts</a>
+
+        <div class="spacer"></div>
+        <!-- Stays at the bottom of the screen while the list scrolls -->
+        <div class="sticky-pay">
+          <button class="big-button" id="compare-pay">Pay with Card</button>
+        </div>
       </section>
 
       <!-- ===== Screen 5: Preferences ===== -->
@@ -161,6 +183,14 @@
         </button>
 
         <p class="helper">We use your goal to pick the suggested card.</p>
+
+        <p class="section-label prefs-gap">Demo: where you are</p>
+        <label class="select-box location-box">
+          <span class="select-label">Location</span>
+          <select id="location-select"></select>
+          <svg class="select-arrow" viewBox="0 0 24 24" width="24" height="24"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </label>
+        <p class="helper">A real app would use your phone's location to find the store you're at.</p>
       </section>
 
       <!-- ===== Screen 6: My cards ===== -->
@@ -176,6 +206,27 @@
         <div id="my-cards-list"></div>
       </section>
 
+    </div>
+
+    <!-- ===== Pay sheet (slides up over any screen) ===== -->
+    <div class="sheet-backdrop hidden" id="pay-sheet">
+      <div class="sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-top">
+          <span class="sheet-title" id="pay-title">Pay with Card</span>
+          <button class="text-button" id="pay-cancel">Cancel</button>
+        </div>
+
+        <div class="big-card pay-card">
+          <div class="big-card-name" id="pay-card-name">Card</div>
+          <div class="big-card-last4" id="pay-card-last4"></div>
+        </div>
+
+        <div class="pay-status" id="pay-status"></div>
+
+        <button class="big-button hidden" id="pay-done">Done</button>
+        <p class="sheet-note">Demo only. No real payment is made.</p>
+      </div>
     </div>
 
     <div class="home-indicator"></div>
