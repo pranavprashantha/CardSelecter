@@ -207,9 +207,13 @@ button {
   margin-bottom: 8px;
 }
 
-/* Small "Goal: Cash back" chip on the home screen */
+/* Goal selector on the home screen */
 .goal-chip {
   align-self: flex-start;
+  border: 1px solid currentColor;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 44px;
   background: var(--info-bg);
   color: var(--blue);
   font-size: 14px;
@@ -217,6 +221,22 @@ button {
   padding: 5px 12px;
   border-radius: 20px;
   margin: -6px 0 14px;
+}
+
+.goal-chip::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.goal-chip:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
 
 /* ---------- Buttons at the top ---------- */

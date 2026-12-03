@@ -302,9 +302,12 @@ document.getElementById("why-link").addEventListener("click", function (event) {
   document.getElementById("why-text").classList.toggle("hidden");
 });
 
-document.getElementById("open-prefs").addEventListener("click", function () {
+function openPreferences() {
   showScreen("screen-prefs");
-});
+}
+
+document.getElementById("open-prefs").addEventListener("click", openPreferences);
+document.getElementById("goal-chip").addEventListener("click", openPreferences);
 
 document.getElementById("open-cards").addEventListener("click", function () {
   showScreen("screen-cards");
