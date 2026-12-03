@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Card Choice</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- The phone frame. On a real phone the frame is hidden by CSS. -->
+  <div class="phone">
+    <div class="notch"></div>
+
+    <!-- Fake iPhone status bar -->
+    <div class="status-bar">
+      <span class="time">9:41</span>
+      <span class="status-icons">
+        <!-- signal -->
+        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <!-- wifi -->
+        <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.5c2.4 0 4.6.9 6.2 2.5l1.3-1.3A10.6 10.6 0 0 0 8 .6 10.6 10.6 0 0 0 .5 3.7L1.8 5A8.7 8.7 0 0 1 8 2.5zm0 3.7c1.4 0 2.6.5 3.6 1.4l1.3-1.3A7 7 0 0 0 8 4.3a7 7 0 0 0-4.9 2l1.3 1.3c1-.9 2.2-1.4 3.6-1.4zM8 12l2.3-2.3a3.3 3.3 0 0 0-4.6 0z"/></svg>
+        <!-- battery -->
+        <svg width="27" height="12" viewBox="0 0 27 12"><rect x="0.5" y="0.5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity="0.4"/><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="25" y="4" width="2" height="4" rx="1" opacity="0.4"/></svg>
+      </span>
+    </div>
+
+    <div class="screens">
+
+      <!-- ===== Screen 1: Home — Your store shortcuts ===== -->
+      <section class="screen" id="screen-home">
+        <div class="top-buttons">
+          <button class="icon-button" id="open-prefs" aria-label="Preferences">
+            <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><circle cx="16" cy="7" r="2.5" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="8" cy="17" r="2.5" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          </button>
+          <button class="icon-button" id="open-cards" aria-label="My cards">
+            <svg viewBox="0 0 24 24" width="22" height="22"><rect x="3" y="5.5" width="18" height="13" rx="2.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M3 10h18" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+        </div>
+
+        <h1 class="title">Your store shortcuts</h1>
+        <p class="subtitle">Sample cards</p>
+        <p class="goal-chip" id="goal-chip">Goal: Cash back</p>
+
+        <!-- Store rows are added here by app.js -->
+        <div id="store-list"></div>
+
+        <div class="spacer"></div>
+        <a href="#" class="link bottom-link" id="open-lookup">Look up another store</a>
+      </section>
+
+      <!-- ===== Screen 2: Suggested card ===== -->
+      <section class="screen hidden" id="screen-suggest">
+        <button class="back-button" data-back="screen-home" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <h1 class="title small-title" id="suggest-store">Store</h1>
+        <p class="subtitle">Sample cards</p>
+
+        <!-- Gray "not verified" bar or blue "confirmed" bar -->
+        <div class="status-pill" id="suggest-status"></div>
+
+        <!-- Big card -->
+        <div class="big-card" id="suggest-card">
+          <div class="big-card-name" id="suggest-card-name">Card</div>
+          <div class="big-card-rate">
+            <span class="big-number" id="suggest-rate">0%</span>
+            <span class="big-unit" id="suggest-unit">cash back</span>
+          </div>
+        </div>
+
+        <p class="reason" id="suggest-reason"></p>
+
+        <!-- Info box -->
+        <div class="info-box" id="suggest-note-box">
+          <span class="info-icon">
+            <svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/></svg>
+          </span>
+          <span id="suggest-note"></span>
+        </div>
+
+        <div class="spacer"></div>
+        <a href="#" class="link bottom-link" id="see-other-cards">See other cards</a>
+      </section>
+
+      <!-- ===== Screen 3: Choose a store ===== -->
+      <section class="screen hidden" id="screen-lookup">
+        <button class="back-button" data-back="screen-home" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <h1 class="title small-title">Choose a store</h1>
+        <p class="subtitle">Sample cards</p>
+
+        <label class="select-box">
+          <span class="select-label">Store</span>
+          <select id="store-select"></select>
+          <svg class="select-arrow" viewBox="0 0 24 24" width="24" height="24"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </label>
+        <p class="helper">We check the category for you.</p>
+
+        <div class="spacer"></div>
+        <button class="big-button" id="compare-button">Compare cards</button>
+      </section>
+
+      <!-- ===== Screen 4: Card comparison ===== -->
+      <section class="screen hidden" id="screen-compare">
+        <button class="back-button" id="compare-back" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <h1 class="title small-title">Your card comparison</h1>
+        <p class="subtitle">Sample cards</p>
+
+        <div class="store-heading">
+          <span id="compare-store">Store</span>
+          <span class="chip" id="compare-chip"></span>
+        </div>
+
+        <!-- Card rows are added here by app.js -->
+        <div id="compare-list"></div>
+
+        <div class="status-box" id="compare-status">
+          <span class="status-box-icon" id="compare-status-icon">!</span>
+          <span id="compare-status-text"></span>
+        </div>
+
+        <a href="#" class="link underline" id="why-link">Why this card?</a>
+        <div class="why-text hidden" id="why-text"></div>
+      </section>
+
+      <!-- ===== Screen 5: Preferences ===== -->
+      <section class="screen hidden" id="screen-prefs">
+        <button class="back-button" data-back="screen-home" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <h1 class="title small-title">Preferences</h1>
+        <p class="subtitle">Sample cards</p>
+
+        <p class="section-label">Your rewards goal</p>
+
+        <button class="row pref-row" id="pref-cashback">
+          <span class="row-icon">$</span>
+          <span class="row-text">
+            <span class="row-title">Cash back</span>
+            <span class="row-sub">Money back on each purchase</span>
+          </span>
+        </button>
+
+        <button class="row pref-row" id="pref-points">
+          <span class="row-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24"><path d="M21 15.5v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V8.5l-8 5v2l8-2.5V18l-2 1.5V21l3.5-1 3.5 1v-1.5L13 18v-5z" fill="currentColor"/></svg>
+          </span>
+          <span class="row-text">
+            <span class="row-title">Travel points</span>
+            <span class="row-sub">Points for flights and hotels</span>
+          </span>
+        </button>
+
+        <p class="helper">We use your goal to pick the suggested card.</p>
+      </section>
+
+      <!-- ===== Screen 6: My cards ===== -->
+      <section class="screen hidden" id="screen-cards">
+        <button class="back-button" data-back="screen-home" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <h1 class="title small-title">My cards</h1>
+        <p class="subtitle">Sample cards</p>
+
+        <!-- Cards are added here by app.js -->
+        <div id="my-cards-list"></div>
+      </section>
+
+    </div>
+
+    <div class="home-indicator"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

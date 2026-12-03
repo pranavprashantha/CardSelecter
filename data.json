@@ -1,0 +1,69 @@
+{
+  "cards": [
+    {
+      "id": "A",
+      "name": "Card A",
+      "type": "cashback",
+      "diningRate": 3,
+      "otherRate": 1,
+      "color": "#1B1B1B",
+      "rules": [
+        "3% cash back on qualifying dining",
+        "1% cash back on everything else"
+      ],
+      "updated": "Nov 11, 2026"
+    },
+    {
+      "id": "B",
+      "name": "Card B",
+      "type": "cashback",
+      "diningRate": 1.5,
+      "otherRate": 1.5,
+      "color": "#4A4A4A",
+      "rules": [
+        "1.5% cash back on all purchases (flat rate)"
+      ],
+      "updated": "Nov 11, 2026"
+    },
+    {
+      "id": "C",
+      "name": "Card C",
+      "type": "points",
+      "diningRate": 2,
+      "otherRate": 2,
+      "color": "#2E3445",
+      "rules": [
+        "2 travel points per dollar on all purchases",
+        "No point-to-dollar value is given"
+      ],
+      "updated": "Nov 11, 2026"
+    }
+  ],
+  "stores": [
+    {
+      "id": "campus-cafe",
+      "name": "Campus Café",
+      "icon": "cup",
+      "category": "dining",
+      "categoryLabel": "Dining",
+      "status": "confirmed"
+    },
+    {
+      "id": "corner-market-cafe",
+      "name": "Corner Market Café",
+      "icon": "cup",
+      "category": "unknown",
+      "categoryLabel": "Unknown",
+      "status": "unverified",
+      "detail": "Inside a grocery store"
+    },
+    {
+      "id": "online-shop",
+      "name": "Online shop",
+      "icon": "cart",
+      "category": "other",
+      "categoryLabel": "Online shopping",
+      "status": "confirmed"
+    }
+  ]
+}
